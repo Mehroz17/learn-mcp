@@ -153,3 +153,20 @@ I wrote `package.json`, `tsconfig.json`, `wrangler.jsonc`, `src/index.ts` and `s
 - What I learned: I learned about Cloudflare Workers and how to deploy a remote MCP server to Cloudflare.
 - What was hard, and how I got past it: The bootcamp's steps gave me everything I needed, and every step worked for me.
 - What I will learn next on my own: I want to learn how to earn money with these skills and how to become an FDE (Forward Deployed Engineer).
+
+## Practise Question Answers
+1. D
+2. D
+3. A
+4. A
+5. A
+6. C
+7. A
+8. A
+9. B
+10. A
+11. D
+12. B
+13. B
+14. A
+15. B 
