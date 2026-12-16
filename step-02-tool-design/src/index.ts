@@ -9,7 +9,7 @@ import { createServer } from "./server";
  */
 const handler = createMcpHandler(createServer, { route: "/mcp" });
 
-// Wrap the handler in an object with fetch(): Wrangler treats a function
+// Wrap the handler in an object with fetch(): the runtime treats a function
 // default export as a WorkerEntrypoint class, so exporting it directly breaks.
 export default {
   fetch(request, env, ctx) {

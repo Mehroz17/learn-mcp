@@ -1,14 +1,17 @@
 import { McpServer } from "@modelcontextprotocol/server";
-import { registerGetTime } from "./tools/get-time";
-import { registerGreet } from "./tools/greet";
+import { env } from "cloudflare:workers";
+import { registerCreateNote } from "./tools/create-note";
+import { registerDeleteNote } from "./tools/delete-note";
+import { registerGetNote } from "./tools/get-note";
+import { registerListNotes } from "./tools/list-notes";
 
 /**
  * The factory the MCP handler calls once for every request.
  *
  * It builds a brand-new McpServer each time, so nothing from one request
- * (arguments, results, who is calling) can leak into another. Anything that
- * must last between calls belongs in a store (KV, D1, Neon, a Durable Object),
- * never in a module-level variable.
+ * (arguments, results, who is calling) can leak into another. The notes live
+ * in the NOTES KV namespace, never in a module-level variable, because the
+ * next call may be answered by a different copy of this Worker.
  */
 export function createServer(): McpServer {
   const server = new McpServer({
@@ -16,8 +19,11 @@ export function createServer(): McpServer {
     version: "0.1.0",
   });
 
-  registerGreet(server);
-  registerGetTime(server);
+  // `env` from cloudflare:workers holds the bindings declared in cloudflare.config.ts.
+  registerListNotes(server, env.NOTES);
+  registerGetNote(server, env.NOTES);
+  registerCreateNote(server, env.NOTES);
+  registerDeleteNote(server, env.NOTES);
 
   return server;
 }
